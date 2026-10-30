@@ -187,6 +187,9 @@ in
     };
   };
 
+  # Claude Code's bundled runtime does not read macOS's system roots by default.
+  home.sessionVariables.NODE_EXTRA_CA_CERTS = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin "/etc/ssl/cert.pem";
+
   programs.opencode = {
     enable = false;
     enableMcpIntegration = true;
