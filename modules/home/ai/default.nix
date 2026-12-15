@@ -87,6 +87,15 @@ let
       other consequential commands, or act outside the repository. When you
       use subagents, say so and relay what matters from their results.
     '';
+    prose-wrapping = ''
+      ## No manual line wrapping in rendered prose
+
+      Never hard-wrap prose in pull request descriptions, issue bodies, or
+      PR, issue and review comments. Write each paragraph or list item as
+      one line and let the renderer wrap it. Line breaks belong only where
+      Markdown needs them: between paragraphs, list items, headings, tables
+      and code blocks.
+    '';
   };
 
   # Claude Code plugins. These bypass `programs.claude-code.plugins`, which
@@ -95,10 +104,10 @@ let
   # into a real directory and linked into skills/ as a personal plugin.
   plugins = {
     savvy-progress = "${inputs.claude-kit}/plugins/savvy-progress";
-    cache-tax = inputs.cache-tax;
-    blast-radius = "${inputs.claude-code-playground}/claude-code/mods/blast-radius";
-    replay-theater = "${inputs.claude-code-playground}/claude-code/mods/replay-theater";
-    filetree = inputs.claude-code-filetree;
+    # cache-tax = inputs.cache-tax;
+    # blast-radius = "${inputs.claude-code-playground}/claude-code/mods/blast-radius";
+    # replay-theater = "${inputs.claude-code-playground}/claude-code/mods/replay-theater";
+    # filetree = inputs.claude-code-filetree;
   };
 
   pluginDir =
