@@ -260,51 +260,113 @@ tab-group[collapsed]
   display: none !important;
 }
 
+/*
+ * tab-group keeps Firefox's display: contents, so grouped and ungrouped tabs
+ * share one flexbox and get equal widths. Firefox depends on that: after a
+ * tab is closed with the mouse, it pins every tab to the closed tab's width
+ * until the pointer leaves the tab strip. A flex tab-group made all tabs jump
+ * to a different width for that time.
+ *
+ * Without a box of its own, the group cannot draw one enclosure. Each visible
+ * child draws a piece instead: the label container starts it, tabs and split
+ * views continue it, and the last visible child closes it. Margins rather
+ * than padding provide the spacing, because padding on a tab would count
+ * towards the width Firefox measures.
+ */
+#tabbrowser-tabs[orient="horizontal"] {
+  /* 2px before the enclosure, 6px inside it before the label. */
+  tab-group > .tab-group-label-container {
+    margin-inline-start: 2px !important;
+    padding-inline-start: 6px !important;
+  }
+
+  /* A collapsed group without the active tab draws no enclosure. */
+  tab-group[collapsed]:not([hasactivetab]) > .tab-group-label-container {
+    margin-inline-end: 3px !important;
+  }
+
+  tab-group:is([hasactivetab], :not([collapsed]))
+    > :is(
+      .tab-group-label-container,
+      .tabbrowser-tab,
+      tab-split-view-wrapper,
+      .tab-group-overflow-count-container
+    ) {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 2px 0;
+      background: rgb(from var(--tab-group-color-invert) r g b / 0.15);
+      border-block: var(--my-tab-group-border);
+      pointer-events: none;
+    }
+  }
+
+  tab-group > .tab-group-label-container::before {
+    border-inline-start: var(--my-tab-group-border);
+    border-start-start-radius: var(--tab-border-radius);
+    border-end-start-radius: var(--tab-border-radius);
+
+    /*
+     * Nova gives .tab-group-label a sharper bottom-start corner. Echo it,
+     * widened by the 6px label inset, so the corners stay concentric.
+     */
+    @media -moz-pref("browser.nova.enabled") {
+      border-end-start-radius: calc(var(--tab-group-label-size) / 8 + 6px);
+    }
+  }
+
+  /*
+   * The last visible tab or split view closes an expanded group, or a
+   * collapsed group whose only tab is active. The piece reaches 3px past the
+   * tab, so the tab's clip margin must allow it.
+   */
+  tab-group:is(:not([collapsed]), [hasactivetab]:not([hasmultipletabs]))
+    > :nth-last-child(
+      1 of :is(.tabbrowser-tab, tab-split-view-wrapper):not([hidden])
+    ) {
+    margin-inline-end: 3px !important;
+    overflow-clip-margin: 4px !important;
+
+    &::before {
+      inset-inline-end: -3px;
+      border-inline-end: var(--my-tab-group-border);
+      border-start-end-radius: var(--tab-border-radius);
+      border-end-end-radius: var(--tab-border-radius);
+    }
+  }
+
+  tab-group:not([collapsed])
+    > :nth-last-child(
+      1 of :is(.tabbrowser-tab, tab-split-view-wrapper):not([hidden])
+    ) {
+    margin-inline-end: 7px !important;
+  }
+
+  /* The overflow count closes a collapsed group around the active tab. */
+  tab-group[collapsed][hasactivetab][hasmultipletabs]
+    > .tab-group-overflow-count-container {
+    margin-inline-end: 0 !important;
+    padding-inline-end: 9px !important;
+
+    &::before {
+      border-inline-end: var(--my-tab-group-border);
+      border-start-end-radius: var(--tab-border-radius);
+      border-end-end-radius: var(--tab-border-radius);
+    }
+  }
+}
+
 tab-group {
   /*
    * Use the inverted group color for hover feedback while retaining the normal
    * group color for selected tabs.
   */
   --my-tab-group-color: var(--tab-group-color-invert);
-
-  /*
-   * Firefox's own display rule must be overridden. Without flex layout, the
-   * positioned ::before enclosure can escape the group's intended bounds.
-  */
-  display: flex !important;
-  position: relative;
-  margin-inline-start: 2px;
-  padding-inline: 3px;
-
-  &:not([collapsed]) {
-    margin-inline-end: 4px;
-  }
-
-  /*
-   * Draw one enclosure behind expanded groups and collapsed groups containing
-   * the active tab.
-  */
-  &:is([hasactivetab], :not([collapsed]))::before {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 2px 0;
-    background:
-      rgb(from var(--tab-group-color-invert) r g b / 0.15);
-    border:
-      1px solid
-      rgb(from var(--tab-group-color-invert) r g b / 0.3);
-    border-radius: var(--tab-border-radius);
-
-    /*
-     * Nova gives .tab-group-label a sharper bottom-start corner. Echo it,
-     * widened by the 6px label inset (group padding plus label margin), so the
-     * corners stay concentric.
-     */
-    @media -moz-pref("browser.nova.enabled") {
-      border-end-start-radius: calc(var(--tab-group-label-size) / 8 + 6px);
-    }
-  }
+  --my-tab-group-border:
+    1px solid rgb(from var(--tab-group-color-invert) r g b / 0.3);
 
   /*
    * Grouped tab backgrounds are shortened by one pixel so they fit cleanly
