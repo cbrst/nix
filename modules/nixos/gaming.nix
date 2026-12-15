@@ -24,8 +24,9 @@
 
   # LAVD targets low-latency interactive workloads and can fall back to the
   # kernel scheduler if the sched-ext process exits.
-  services.scx = {
+  # scx_loader starts it at boot and allows switching at runtime with scxctl.
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_lavd";
+    config.default_sched = "scx_lavd";
   };
 }

@@ -123,19 +123,15 @@ in
         + builtins.readFile ./configs/chrome/userChrome.css;
 
       # install extensions into this profile
-      extensions.packages =
-        with pkgs.nur.repos.rycee.firefox-addons;
-        [
-          export-cookies-txt
-          refined-github
-          stylus
-          tampermonkey
-          tridactyl
-          ublock-origin
-        ]
-        ++ [
-          pkgs.nur.repos.bandithedoge.firefoxAddons.sponsorblock
-        ];
+      extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
+        export-cookies-txt
+        refined-github
+        sponsorblock
+        stylus
+        tampermonkey
+        tridactyl
+        ublock-origin
+      ];
     };
   };
 
