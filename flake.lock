@@ -113,6 +113,22 @@
         "type": "github"
       }
     },
+    "claude-workflow": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797921615,
+        "narHash": "sha256-t+yQFnkULGe6SjrWBOJPFpx6BpHWf4QcxckRZ5WpQGI=",
+        "owner": "cbrst",
+        "repo": "claude-workflow",
+        "rev": "aa06d3968c2535f4985a2a9d68439158ef5832a1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cbrst",
+        "repo": "claude-workflow",
+        "type": "github"
+      }
+    },
     "corefonts": {
       "flake": false,
       "locked": {
@@ -551,6 +567,7 @@
         "claude-code-filetree": "claude-code-filetree",
         "claude-code-playground": "claude-code-playground",
         "claude-kit": "claude-kit",
+        "claude-workflow": "claude-workflow",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_4",
         "noctalia": "noctalia",

@@ -78,6 +78,11 @@
       flake = false;
     };
 
+    claude-workflow = {
+      url = "github:cbrst/claude-workflow";
+      flake = false;
+    };
+
     zshcs = {
       url = "github:yuys13/zshcs";
       inputs.nixpkgs.follows = "nixpkgs";

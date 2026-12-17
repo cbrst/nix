@@ -104,6 +104,7 @@ let
   # into a real directory and linked into skills/ as a personal plugin.
   plugins = {
     savvy-progress = "${inputs.claude-kit}/plugins/savvy-progress";
+    workflow = inputs.claude-workflow;
     # cache-tax = inputs.cache-tax;
     # blast-radius = "${inputs.claude-code-playground}/claude-code/mods/blast-radius";
     # replay-theater = "${inputs.claude-code-playground}/claude-code/mods/replay-theater";
