@@ -8,10 +8,12 @@ These modules are a single file each in
 
 ## 1Password
 
-`1password.nix` (minimal profile) installs the `op` CLI, points `SSH_AUTH_SOCK`
+`1password.nix` (minimal profile) points `SSH_AUTH_SOCK`
 and SSH's `IdentityAgent` at the 1Password agent socket, and adds the
 1Password extension to Firefox when Firefox is enabled. The NixOS side installs
-the desktop application (see [desktop modules](/modules/nixos/desktop/#1password)).
+the `op` CLI and the desktop application (see
+[desktop modules](/modules/nixos/desktop/#1password)). The Home Manager module
+does not install the CLI, so the standalone macOS outputs do not provide `op`.
 
 ## Bitwarden
 

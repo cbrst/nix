@@ -59,6 +59,7 @@ actions are added by the [Home Manager module](/modules/home/desktop-apps/#nauti
 
 ## 1Password
 
-`1password.nix` enables the 1Password CLI and desktop application, with
+`1password.nix` enables the 1Password CLI (`op`, installed with the setgid
+wrapper that app integration needs) and desktop application, with
 `cbrst` as a polkit policy owner so the app can unlock the CLI and SSH agent
 with system authentication.
