@@ -2,7 +2,7 @@
 {
   imports = [
     ./desktop-base.nix
-    # ../../modules/home/affinity
+    ../../modules/home/artcraft.nix
     # ../../modules/home/brave-origin
     ../../modules/home/firefox
     ../../modules/home/helium

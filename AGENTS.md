@@ -84,7 +84,7 @@ Niflheim exposes a standalone Home Manager output for the same user.
 ## Flake Architecture
 
 `flake.nix` is the entry point. It pins `nixpkgs` unstable, Home Manager,
-Affinity Nix, Noctalia, Noctalia Greeter, NUR, Serena, SolidCraft, zshcs, and non-flake
+Noctalia, Noctalia Greeter, NUR, Serena, SolidCraft, zshcs, and non-flake
 package sources. Shared `defaultSettings` define fonts and the theme
 family. Each host publishes its resolved `settings` through `_module.args`,
 which lets the host apply machine-specific overrides before dependent modules
@@ -188,7 +188,7 @@ profiles/home/desktop-base.nix
 
 profiles/home/desktop-linux.nix
 ├── profiles/home/desktop-base.nix
-└── modules/home/{firefox,imv,mpv,nautilus,niri,noctalia}
+└── modules/home/{artcraft,firefox,imv,mpv,nautilus,niri,noctalia}
 ```
 
 `example-nixos` is a template with placeholder disk/boot values and must not be

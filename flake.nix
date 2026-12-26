@@ -12,8 +12,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    affinity-nix.url = "github:mrshmllow/affinity-nix";
-
     home-manager = {
       url = "github:nix-community/home-manager";
       # Use the same nixpkgs revision for NixOS and Home Manager.
