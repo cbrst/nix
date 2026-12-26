@@ -9,8 +9,8 @@ order = [ "main" ]
     [bar.main]
     background_opacity = 0.81999998167157173
     capsule = false
-    capsule_border = "surface_variant"
-    capsule_fill = "surface_variant"
+    capsule_border = "surface_container"
+    capsule_fill = "surface_container"
     capsule_foreground = "on_surface_variant"
     capsule_padding = 10.0
     capsule_radius = 6
@@ -19,7 +19,7 @@ order = [ "main" ]
     color = "primary"
     concave_edge_corners = true
     contact_shadow = false
-    end = [ "group:g1", "tray", "widget", "status", "taildrop", "notifications", "clipboard", "peripheral_battery", "volume", "session" ]
+    end = [ "group:g1", "tray", "taildrop", "notifications", "clipboard", "peripheral_battery", "volume", "session" ]
     font_weight = 700
     icon_color = "primary"
     margin_edge = 0
@@ -42,7 +42,7 @@ order = [ "main" ]
         accordion_direction = "start"
         border = ""
         enabled = true
-        fill = "outline"
+        fill = "outline_variant"
         foreground = "on_surface_variant"
         id = "g1"
         members = [ "audio_visualizer", "media" ]
@@ -141,7 +141,7 @@ widget_order = [ "lockscreen-login-box@DP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -168,16 +168,9 @@ offset_x = 20
 offset_y = 12
 position = "top_center"
 
-[plugin_settings."autumn/network-toolkit"]
-panel_placement = "floating"
-
 [plugin_settings."carlocamacho/taildrop"]
 send_open_near_click = true
 send_position = "auto"
-
-[plugin_settings."davemhammer/tailscale"]
-manager_position = "auto"
-notify_on_peer_change = false
 
 [plugins]
 enabled = [ "liamwh/emoji-picker", "cleboost/ssh-launcher", "carlocamacho/taildrop", "local/peripheral-battery" ]
@@ -304,13 +297,6 @@ title_scroll = "on_hover"
 [widget.peripheral_battery]
 type = "local/peripheral-battery:status"
 
-[widget.status]
-show_counts = false
-type = "davemhammer/tailscale:status"
-
-[widget.status_2]
-type = "davemhammer/tailscale:status"
-
 [widget.taildrop]
 glyph = "send"
 type = "custom_button"
@@ -328,12 +314,6 @@ drawer = true
 [widget.weather]
 font_weight = 700
 show_condition = false
-
-[widget.widget]
-type = "autumn/network-toolkit:widget"
-
-[widget.widget_2]
-type = "autumn/network-toolkit:widget"
 
 [widget.workspaces]
 active_pill_size = 2.0
