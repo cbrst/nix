@@ -14,7 +14,6 @@ these revisions until the lock file is updated deliberately.
 | `home-manager` | User environment management; follows `nixpkgs` |
 | `nur` | Nix User Repository, mainly for Firefox add-ons and a Sass language server |
 | `noctalia`, `noctalia-greeter` | The Noctalia desktop shell and its login greeter |
-| `affinity-nix` | Affinity creative applications, with its own binary cache |
 | `brave-origin` | The upstream Brave browser build |
 | `solidcraft` | The SolidCraft CAD application, built from source (no binary cache) |
 | `serena` | The Serena MCP server used by AI coding tools |
@@ -25,7 +24,7 @@ Inputs that are flakes and take `nixpkgs` follow the repository's `nixpkgs`, so
 the whole configuration builds against one package set.
 
 The flake's `nixConfig` adds the `cache.forall.systems` binary cache, which
-serves the Affinity packages. Asgard also lists it in `nix.settings` so the
+is a third-party cache. Asgard also lists it in `nix.settings` so the
 system's Nix daemon uses it.
 
 ## Local packages
@@ -55,10 +54,12 @@ so every build of it failed with a hash mismatch. The overlay pins the hash
 that the fetch actually produces. It is applied in `configLib.mkHome` and should
 be removed once nixpkgs is fixed upstream.
 
-NixOS hosts add the NUR overlay through the desktop profile. The Affinity
-overlay is not applied to any shared package set: the Affinity module imports a
-separate nixpkgs pinned to `affinity-nix`'s own `nixpkgs` input, with the overlay
-and `allowUnfree` applied only there, and takes `affinity-v3` from it. The
-uncacheable Wine prefix is therefore rebuilt only when the `affinity-nix` input
-changes, and `affinity-v3` may use different build inputs from the rest of the
-system.
+`flake.nix` also exports `overlays.hid-parser-flit-core-4`. `hid-parser` 0.1.0,
+a Solaar dependency, requires `flit_core <4`, and nixpkgs now ships flit-core 4,
+so its build-dependency check failed and took down Solaar, the udev rules and
+the Asgard system build. The overlay drops the upper bound in `pyproject.toml`
+(the package only uses `flit_core.buildapi`, which flit-core 4 still provides)
+and should be removed once nixpkgs fixes the package.
+
+NixOS hosts add the NUR overlay and the `hid-parser-flit-core-4` overlay
+through the desktop profile.
