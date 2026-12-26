@@ -1,10 +1,10 @@
 ---
 title: Development
-description: Rootless Docker and JetBrains IDEs.
+description: Rootless Docker.
 ---
 
-The [NixOS development profile](/profiles/nixos/#development) imports two
-modules.
+The [NixOS development profile](/profiles/nixos/#development) imports one
+module.
 
 ## Rootless Docker
 
@@ -15,4 +15,6 @@ as root, and `DOCKER_HOST` points at the user's socket. Containers work without
 
 ## JetBrains IDEs
 
-`jetbrains.nix` installs PhpStorm, PyCharm, and WebStorm system-wide.
+`jetbrains.nix` installs PhpStorm, PyCharm, and WebStorm system-wide. The
+profile does not import it, so no JetBrains IDE is installed unless a host
+imports the module directly.

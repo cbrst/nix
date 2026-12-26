@@ -89,7 +89,8 @@ pairs with [rootless Docker](/modules/nixos/development/) on NixOS.
 
 ## VS Code
 
-`code/` (development profile) installs VS Code but deliberately does not manage
+`code/` installs VS Code, but the development profile does not import it. The
+module deliberately does not manage
 its default profile, so extensions and settings are configured in the
 application. The previous declarative profile, with extensions, themes from the
 shared settings, and font settings, is kept as a commented reference for a

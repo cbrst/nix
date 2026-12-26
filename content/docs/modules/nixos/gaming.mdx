@@ -13,7 +13,7 @@ is imported directly by [Asgard](/hosts/asgard/).
 | GameMode | Enabled with a renice of 10; the user must be in the `gamemode` group |
 | Controllers | `xone` driver for Xbox wireless controllers and the dongle |
 | IRQ balancing | `irqbalance` spreads interrupts across cores |
-| Scheduler | `sched_ext` with `scx_lavd`, which targets low-latency interactive workloads and falls back to the kernel scheduler if it exits |
+| Scheduler | `sched_ext` with `scx_lavd` through `services.scx-loader`, which starts it at boot and allows switching at runtime with `scxctl`. LAVD targets low-latency interactive workloads and falls back to the kernel scheduler if it exits |
 
 ## Related configuration
 
