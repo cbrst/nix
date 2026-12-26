@@ -188,7 +188,7 @@ profiles/home/desktop-base.nix
 
 profiles/home/desktop-linux.nix
 ├── profiles/home/desktop-base.nix
-└── modules/home/{affinity,firefox,imv,mpv,nautilus,niri,noctalia}
+└── modules/home/{firefox,imv,mpv,nautilus,niri,noctalia}
 ```
 
 `example-nixos` is a template with placeholder disk/boot values and must not be
