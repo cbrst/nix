@@ -113,6 +113,7 @@
     in
     {
       overlays.typescript-language-server-pnpm-hash-fix = import ./overlays/typescript-language-server-pnpm-hash-fix.nix;
+      overlays.hid-parser-flit-core-4 = import ./overlays/hid-parser-flit-core-4.nix;
 
       # The Home Manager Neovim as a standalone package, built from the same
       # definition. Run with: nix run .#nvim (or .#nvim-lite for the smaller

@@ -5,6 +5,7 @@
 
   nixpkgs.overlays = [
     inputs.nur.overlays.default
+    inputs.self.overlays.hid-parser-flit-core-4
   ];
 
   # Import NixOS modules required by machines with this role.
