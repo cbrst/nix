@@ -60,6 +60,10 @@ Manager**. The menu runs at 2560×1440 and is themed with the Meowsoot dark
 palette: no wallpaper, a dark backdrop, and Meowsoot colours for the help text
 and the terminal palette.
 
+The kernel boots with `fbcon=font:VGA8x16`. At 1440p it would otherwise pick
+its larger 16x32 console font; the built-in 8x16 VGA font matches the font
+Limine uses at 1x1 scale, so the boot menu and early console look consistent.
+
 ## Hardware
 
 `hardware-configuration.nix` describes the real disks and must be regenerated
