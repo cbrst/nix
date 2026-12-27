@@ -70,6 +70,10 @@
     })
   ];
 
+  # At 1440p the kernel defaults to its 16x32 console font. Use the built-in
+  # 8x16 VGA font instead, which matches Limine's font at 1x1 scale.
+  boot.kernelParams = [ "fbcon=font:VGA8x16" ];
+
   # This defines the bootloader used by the system.
   # Since Secure Boot is required, import profiles/nixos/secure-boot.nix
   # for the required toolchain
